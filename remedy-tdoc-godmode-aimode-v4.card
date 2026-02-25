@@ -1,0 +1,19 @@
+=========================================
+REMEDY CARD
+TDOC: tdoc-godmode-aimode
+Version: 4
+Hash: db997ce3d42177d17b83e01118af65aa47352fc20221324e148b0210e6af9687
+Risk Level: LOW
+Anomaly Score: 0
+Timestamp: Sun Feb 22 23:54:55 CST 2026
+
+If HIGH risk:
+  Verify GPG signature
+  Compare with ledger.appendonly
+  Restore from .good snapshot
+  Inspect behavior.db for spike pattern
+
+Immutable Ledger: /data/data/com.termux/files/home/Æ/ledger.appendonly
+Encrypted Ledger: /data/data/com.termux/files/home/Æ/ledger.appendonly.gpg
+Behavior DB: /data/data/com.termux/files/home/Æ/behavior.db
+=========================================

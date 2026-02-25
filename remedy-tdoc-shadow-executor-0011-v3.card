@@ -1,0 +1,19 @@
+=========================================
+REMEDY CARD
+TDOC: tdoc-shadow-executor-0011
+Version: 3
+Hash: a743e8f5c33ff95146d165662a80d6495c8c1831b9261722e529b8bde216c58d
+Risk Level: LOW
+Anomaly Score: 0
+Timestamp: Fri Feb 20 07:52:54 CST 2026
+
+If HIGH risk:
+  Verify GPG signature
+  Compare with ledger.appendonly
+  Restore from .good snapshot
+  Inspect behavior.db for spike pattern
+
+Immutable Ledger: /data/data/com.termux/files/home/Æ/ledger.appendonly
+Encrypted Ledger: /data/data/com.termux/files/home/Æ/ledger.appendonly.gpg
+Behavior DB: /data/data/com.termux/files/home/Æ/behavior.db
+=========================================

@@ -1,0 +1,19 @@
+=========================================
+REMEDY CARD
+TDOC: tdoc-nexus-verify
+Version: 1
+Hash: b8d1b5ee532d4dce801c4336410ea8bf8e05992ab21441e0a4224729278bf30f
+Risk Level: LOW
+Anomaly Score: 0
+Timestamp: Tue Feb 17 02:59:42 CST 2026
+
+If HIGH risk:
+  Verify GPG signature
+  Compare with ledger.appendonly
+  Restore from .good snapshot
+  Inspect behavior.db for spike pattern
+
+Immutable Ledger: /data/data/com.termux/files/home/Æ/ledger.appendonly
+Encrypted Ledger: /data/data/com.termux/files/home/Æ/ledger.appendonly.gpg
+Behavior DB: /data/data/com.termux/files/home/Æ/behavior.db
+=========================================

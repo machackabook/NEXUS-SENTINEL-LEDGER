@@ -1,0 +1,19 @@
+=========================================
+REMEDY CARD
+TDOC: tdoc-lyra-vosk-repair
+Version: 2
+Hash: 19128b5dc200c4fdbf526fff0eaf2c73aef98629ca9a188129d5471348f087dd
+Risk Level: LOW
+Anomaly Score: 0
+Timestamp: Wed Feb 18 14:58:50 CST 2026
+
+If HIGH risk:
+  Verify GPG signature
+  Compare with ledger.appendonly
+  Restore from .good snapshot
+  Inspect behavior.db for spike pattern
+
+Immutable Ledger: /data/data/com.termux/files/home/Æ/ledger.appendonly
+Encrypted Ledger: /data/data/com.termux/files/home/Æ/ledger.appendonly.gpg
+Behavior DB: /data/data/com.termux/files/home/Æ/behavior.db
+=========================================

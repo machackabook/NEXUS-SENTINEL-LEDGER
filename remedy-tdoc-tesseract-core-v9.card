@@ -1,0 +1,19 @@
+=========================================
+REMEDY CARD
+TDOC: tdoc-tesseract-core
+Version: 9
+Hash: e52348e56db2af8a7efcdd1510a3155f7ef00a27c042d1841419343a04a4f7ce
+Risk Level: LOW
+Anomaly Score: 0
+Timestamp: Tue Feb 24 17:11:45 CST 2026
+
+If HIGH risk:
+  Verify GPG signature
+  Compare with ledger.appendonly
+  Restore from .good snapshot
+  Inspect behavior.db for spike pattern
+
+Immutable Ledger: /data/data/com.termux/files/home/Æ/ledger.appendonly
+Encrypted Ledger: /data/data/com.termux/files/home/Æ/ledger.appendonly.gpg
+Behavior DB: /data/data/com.termux/files/home/Æ/behavior.db
+=========================================
