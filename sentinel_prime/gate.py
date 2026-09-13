@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SENTINEL-META-BEGIN
 # id: 137451921129154222|SENTINEL-PRIME|GATE
-# version: 1.1.0
+# version: 1.2.0
 # component: sentinel-prime-gate
 # classification: production-integrity-gate
 # copyright: Copyright (c) 2026 Cryptic Nexus LLC / The Architect. All rights reserved.
@@ -12,6 +12,7 @@
 
 from __future__ import annotations
 
+import os
 import pathlib
 import re
 import subprocess
@@ -34,15 +35,18 @@ SECRET_PATTERNS = [
 ]
 
 
+def git(*args: str) -> str:
+    return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True, check=True).stdout.strip()
+
+
 def changed_files() -> list[pathlib.Path]:
-    base = subprocess.run(
-        ["git", "-C", str(ROOT), "rev-parse", "HEAD^"],
-        capture_output=True, text=True, check=True
-    ).stdout.strip()
-    out = subprocess.run(
-        ["git", "-C", str(ROOT), "diff", "--name-only", "--diff-filter=ACMR", base, "HEAD"],
-        capture_output=True, text=True, check=True
-    ).stdout.splitlines()
+    event = os.getenv("GITHUB_EVENT_NAME", "")
+    base_ref = os.getenv("GITHUB_BASE_REF", "")
+    if event == "pull_request" and base_ref:
+        base = f"origin/{base_ref}"
+    else:
+        base = git("rev-parse", "HEAD^")
+    out = git("diff", "--name-only", "--diff-filter=ACMR", f"{base}...HEAD").splitlines()
     return [ROOT / p for p in out]
 
 
