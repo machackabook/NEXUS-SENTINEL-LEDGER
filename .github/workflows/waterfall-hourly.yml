@@ -1,0 +1,11 @@
+name: Sentinel Hourly
+on:
+  schedule:
+    - cron: "25 * * * *"
+  workflow_dispatch:
+jobs:
+  sentinel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "sentinel refuse-null numeral=137451921129154222"
