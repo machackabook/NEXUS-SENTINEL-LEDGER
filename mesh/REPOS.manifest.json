@@ -1,0 +1,18 @@
+{
+  "numeral": "137451921129154222",
+  "owner": "machackabook",
+  "team": "enhance",
+  "equalizer": "format",
+  "advance": "meta",
+  "repos": [
+    {"name": "NEXUS-SENTINEL-LEDGER", "role": "sentinel-ledger", "private": true},
+    {"name": "continuity-ledger-cycle", "role": "command-ledger", "private": true},
+    {"name": "gaia-visualizer", "role": "visual-nexus", "private": false},
+    {"name": "The-Hive", "role": "nexus-generation", "private": false}
+  ],
+  "cascade": {
+    "on_pull": "stamp-heartbeat-then-name-downstream",
+    "hourly": "0 * * * *",
+    "drive": "declared-bidirectional-no-secrets-in-git"
+  }
+}

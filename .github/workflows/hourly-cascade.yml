@@ -1,0 +1,34 @@
+name: hourly-cascade
+
+on:
+  schedule:
+    - cron: "0 * * * *"
+  pull_request:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  stamp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Heartbeat stamp
+        run: |
+          mkdir -p mesh/stamps
+          date -u +"%Y-%m-%dT%H:%M:%SZ numeral=137451921129154222 event=${GITHUB_EVENT_NAME} sha=${GITHUB_SHA}" >> mesh/stamps/heartbeat.log
+          echo "cascade-ok" > mesh/stamps/last-ok.txt
+      - name: Commit stamp if changed
+        run: |
+          git config user.name "team-enhance-bot"
+          git config user.email "enhance@users.noreply.github.com"
+          git add mesh/stamps || true
+          if git diff --staged --quiet; then
+            echo "no stamp delta"
+          else
+            git commit -m "chore(cascade): heartbeat ${GITHUB_EVENT_NAME}"
+            git push || echo "push skipped (fork/PR or missing token)"
+          fi
