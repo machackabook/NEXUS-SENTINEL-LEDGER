@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -uo pipefail
+ROOT="${NEXUS_REMEDY_ROOT:-$(cd -- "$(dirname -- "$0")/.." && pwd)}"; ENGINE="$ROOT/sentinel_prime/remedy_engine.sh"
+[ -x "$ENGINE" ] || chmod +x "$ENGINE" 2>/dev/null || true
+[ "$#" -gt 0 ] || { echo 'usage: nexus-exec <command> [args...]'; exit 2; }
+tmp="$(mktemp)"; trap 'rm -f "$tmp"' EXIT
+echo "NEXUS ALERT: executing: $*" >&2
+"$@" 2>"$tmp"; rc=$?
+if [ "$rc" -ne 0 ]; then
+  err="$(cat "$tmp" 2>/dev/null || true)"; lang=command
+  case "$1" in bash|sh|zsh|dash) lang=shell;; pwsh|powershell) lang=powershell;; python|python3) lang=python;; node|nodejs|npm|npx) lang=javascript;; ruby) lang=ruby;; perl) lang=perl;; php) lang=php;; go) lang=go;; cargo|rustc) lang=rust;; java|javac|gradle|mvn) lang=java;; gcc|g++|clang|clang++) lang=c-cpp;; swift|swiftc) lang=swift;; esac
+  "$ENGINE" alert "$lang" "$rc" "$ROOT" "$*" "$err" >/dev/null || true
+fi
+cat "$tmp"; exit "$rc"
