@@ -1,0 +1,33 @@
+name: NEXUS Remedy Alert Verify
+on:
+  workflow_dispatch:
+    inputs:
+      target: {required: true, default: '.'}
+      language: {required: true, default: auto}
+  pull_request:
+    paths: ['**/*.sh','**/*.ps1','**/*.py','**/*.js','**/*.ts','**/*.json','**/*.yml','**/*.yaml','**/*.go','**/*.rs','**/*.java','**/*.kt','**/*.swift','**/*.c','**/*.cpp']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 2}
+      - name: Alert boundary
+        run: echo '::notice title=NEXUS ALERT::verification boundary active'
+      - name: Syntax and integrity verification
+        shell: bash
+        run: |
+          set -u
+          failed=0
+          git diff --check HEAD^ HEAD || failed=1
+          while IFS= read -r f; do
+            case "$f" in
+              *.sh) bash -n "$f" || failed=1 ;;
+              *.py) python -m py_compile "$f" || failed=1 ;;
+              *.json) python -m json.tool "$f" >/dev/null || failed=1 ;;
+              *.js|*.mjs|*.cjs) node --check "$f" || failed=1 ;;
+            esac
+          done < <(git diff --name-only HEAD^ HEAD)
+          exit "$failed"
