@@ -1,0 +1,5 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"NEXUS Provider Model Inventory v1","type":"object","required":["providers"],
+  "properties":{"providers":{"type":"array","items":{"type":"object","required":["provider","models","fallback_order"],"properties":{"provider":{"type":"string"},"models":{"type":"array","items":{"type":"object","required":["id","capabilities","status"],"properties":{"id":{"type":"string"},"capabilities":{"type":"array","items":{"type":"string"}},"status":{"enum":["active","deprecated","blocked","unknown"]},"retirement_date":{"type":["string","null"]},"scope":{"type":"array","items":{"type":"string"}}}}},"fallback_order":{"type":"array","items":{"type":"string"}}}}}}
+}
