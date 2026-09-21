@@ -1,0 +1,4 @@
+# NEXUS verified artifact manifest
+# name|url|sha256
+# Populate only with explicitly approved artifacts. The fetcher refuses entries
+# with missing URL, malformed SHA-256, or an unlisted artifact.
