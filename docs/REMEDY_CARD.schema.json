@@ -1,0 +1,6 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"NEXUS Remedy Card v1","type":"object",
+  "required":["id","timestamp","language","class","command","exit_status","error_digest","status"],
+  "properties":{"id":{"type":"string"},"timestamp":{"type":"string"},"language":{"type":"string"},"class":{"type":"string"},"command":{"type":"string"},"target":{"type":"string"},"exit_status":{"type":"integer"},"error_digest":{"type":"string","pattern":"^[a-f0-9]{64}$"},"source":{"type":["string","null"]},"line":{"type":["integer","null"]},"column":{"type":["integer","null"]},"root_cause":{"type":["string","null"]},"repair":{"type":["string","null"]},"verification":{"type":"array","items":{"type":"string"}},"current_before":{"type":["string","null"]},"fallback_before":{"type":["string","null"]},"current_after":{"type":["string","null"]},"fallback_after":{"type":["string","null"]},"status":{"enum":["ALERT","REPAIR_CANDIDATE","VERIFIED","PROMOTED","REJECTED","NEEDS_REVIEW"]}}
+}
