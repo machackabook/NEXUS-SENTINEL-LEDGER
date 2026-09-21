@@ -48,3 +48,45 @@ bash sentinel_prime/sentinel_prime.sh
 ## Copyright
 
 AzazelDeimos / Lilith rose / Gaia window. All generations preserved.
+
+## Remedy Advancement Engine v1
+
+The sentinel now implements an alert-first, quarantine-repair, verified-hotswap cycle.
+
+```
+EXECUTE
+  -> ALERT
+  -> CAPTURE / FINGERPRINT
+  -> CLASSIFY
+  -> MATCH REMEDY TROVE
+  -> STAGE REPAIR
+  -> VERIFY
+  -> PROMOTE
+  -> CURRENT <- repaired verified state
+  -> FALLBACK <- previous verified CURRENT
+  -> APPEND RECEIPT
+```
+
+New surfaces:
+
+- `sentinel_prime/remedy_engine.sh` — incident fingerprinting, card creation, and guarded slot promotion.
+- `bin/nexus-exec` — alerting execution wrapper; failures become remedy-card evidence.
+- `remedy-cards/<language>/<class>/` — logically unbounded append-only remedy trove.
+- `sentinel_prime/verified_fetch.sh` — allowlisted artifact retrieval with SHA-256 verification.
+- `sentinel_prime/network_probe.sh` — endpoint health and latency receipts.
+- `config/model-providers.json` + `docs/MODEL_PROVIDER_INVENTORY.schema.json` — provider/model fallback inventory.
+- `.github/workflows/remedy-alert-verify.yml` — pull-time syntax/integrity verification.
+- `docs/REMEDY_OPERATING_CONTRACT_V1.md` — CURRENT/FALLBACK promotion contract.
+
+### Hot-swap invariant
+
+A repair is never promoted merely because it exists. The previous verified CURRENT is preserved as FALLBACK before a verified candidate becomes CURRENT. Failed candidates remain evidence and never overwrite the known-good slot.
+
+### Alert boundary
+
+An ALERT is an observation. It does not automatically grant permission to execute arbitrary repair code, modify upstream projects, install packages, expose credentials, or mutate network state. Unknown or high-risk cases remain `NEEDS_REVIEW`.
+
+### Code-tree provenance
+
+For package-manager and `dpkg` failures, the engine records command-tree evidence and parser/source locations when available. It does not silently patch upstream repositories. Source changes require an explicit repository target, provenance, deterministic verification, and a receipt.
+
