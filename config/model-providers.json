@@ -1,0 +1,8 @@
+{
+  "providers": [],
+  "policy": {
+    "default_scope": ["observe"],
+    "promotion_requires_verified": true,
+    "unknown_model_action": "needs_review"
+  }
+}
