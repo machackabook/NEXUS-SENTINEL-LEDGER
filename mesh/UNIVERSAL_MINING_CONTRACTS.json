@@ -1,0 +1,42 @@
+{
+  "schema": "cryptic.sentinel.universal-mining-contracts.v1",
+  "project_title": "CRYPTIC",
+  "receipt_schema": "schemas/cryptic.universal-mining-receipt.v1.schema.json",
+  "documentation": "docs/UNIVERSAL_MINING_RECEIPTS.md",
+  "domains": [
+    "knowledge",
+    "repository",
+    "data",
+    "digital_asset",
+    "computational",
+    "infrastructure"
+  ],
+  "required_checks": [
+    "schema_validation",
+    "payload_sha256",
+    "artifact_identity",
+    "source_provenance",
+    "append_only_sequence",
+    "previous_hash",
+    "duplicate_observation_preservation"
+  ],
+  "evidence_states": [
+    "observed",
+    "correlated",
+    "verified",
+    "rejected"
+  ],
+  "default_asset_scope": "read_only_public_metadata",
+  "forbidden_material": [
+    "private_keys",
+    "mnemonic_phrases",
+    "seed_phrases",
+    "passwords",
+    "api_credentials",
+    "access_tokens",
+    "authorization_values"
+  ],
+  "no_delete": true,
+  "no_overwrite": true,
+  "status": "contract_only_until_verifier_and_tests_are_merged"
+}
