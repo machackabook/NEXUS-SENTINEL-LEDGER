@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://crypticnews.org/schemas/nexus-bridge-receipt-v1.schema.json",
+  "title": "Nexus Bridge Receipt Event v1",
+  "description": "Schema for a redacted evidence receipt. Cryptographic signature and chain verification are mandatory runtime checks outside JSON Schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema", "event_id", "sequence", "timestamp", "task_id", "actor_id",
+    "worker_id", "device_id", "target_id", "event_type", "result",
+    "capabilities_requested", "capabilities_granted", "policy_version",
+    "input_sha256", "previous_event_sha256", "event_sha256", "signer_key_id",
+    "signature", "redactions"
+  ],
+  "properties": {
+    "schema": { "const": "NEXUS-BRIDGE-RECEIPT/1" },
+    "event_id": { "type": "string", "format": "uuid" },
+    "sequence": { "type": "integer", "minimum": 1 },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "task_id": { "type": "string", "format": "uuid" },
+    "session_id": { "type": ["string", "null"], "format": "uuid" },
+    "request_id": { "type": ["string", "null"] },
+    "actor_id": { "type": "string", "minLength": 1 },
+    "worker_id": { "type": "string", "minLength": 1 },
+    "device_id": { "type": "string", "minLength": 1 },
+    "target_id": { "type": "string", "minLength": 1 },
+    "origin": { "type": ["string", "null"], "format": "uri" },
+    "event_type": {
+      "enum": [
+        "TASK_REQUESTED", "AUTHENTICATED", "AUTHORIZED", "DENIED",
+        "WORKSPACE_CREATED", "BROWSER_SESSION_STARTED", "DESKTOP_SESSION_STARTED",
+        "RTC_NEGOTIATED", "TURN_RELAY_ALLOCATED", "ACTION_EXECUTED",
+        "VERIFICATION_COMPLETED", "SESSION_REVOKED", "TASK_FAILED",
+        "ADAM_PROMOTED", "ADAM_REJECTED"
+      ]
+    },
+    "result": {
+      "enum": ["REQUESTED", "AUTHORIZED", "DENIED", "RUNNING", "SUCCEEDED", "FAILED", "REVOKED", "EXPIRED", "NEEDS_REVIEW"]
+    },
+    "capabilities_requested": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "capabilities_granted": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "approval_id": { "type": ["string", "null"] },
+    "policy_version": { "type": "string", "minLength": 1 },
+    "input_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "output_sha256": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" },
+    "previous_event_sha256": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" },
+    "event_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "signer_key_id": { "type": "string", "minLength": 1 },
+    "signature": { "type": "string", "minLength": 1 },
+    "evidence_refs": { "type": "array", "items": { "type": "string" } },
+    "redactions": {
+      "type": "array",
+      "items": { "type": "string" },
+      "uniqueItems": true
+    }
+  }
+}
