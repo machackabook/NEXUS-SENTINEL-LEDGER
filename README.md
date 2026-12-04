@@ -90,3 +90,6 @@ An ALERT is an observation. It does not automatically grant permission to execut
 
 For package-manager and `dpkg` failures, the engine records command-tree evidence and parser/source locations when available. It does not silently patch upstream repositories. Source changes require an explicit repository target, provenance, deterministic verification, and a receipt.
 
+## Nexus Bridge evidence contract (design-only)
+
+See [Nexus Bridge Evidence Receipt Contract v1](docs/NEXUS-BRIDGE-RECEIPT-CONTRACT-V1.md) and [the receipt event schema](schemas/nexus-bridge-receipt-v1.schema.json). The ledger records evidence; it does not grant runtime capabilities or authorize sessions.
