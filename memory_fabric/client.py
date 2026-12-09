@@ -24,10 +24,10 @@ def exclusive_lock(lock_path: Path):
     with lock_path.open("a+b") as handle:
         if os.name == "nt":
             import msvcrt
-            handle.seek(0)
-            if handle.tell() == 0:
+            if os.fstat(handle.fileno()).st_size == 0:
                 handle.write(b"0")
                 handle.flush()
+                os.fsync(handle.fileno())
             handle.seek(0)
             msvcrt.locking(handle.fileno(), msvcrt.LK_LOCK, 1)
             try:
