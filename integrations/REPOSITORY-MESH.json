@@ -68,6 +68,138 @@
       "may_consume": [
         "approved.sync.request"
       ]
+    },
+    {
+      "repo": "machackabook/The-Hive",
+      "role": "agent collaboration and task coordination",
+      "may_emit": [
+        "agent.task.receipt",
+        "agent.decision.summary"
+      ],
+      "may_consume": [
+        "approved.knowledge.card",
+        "verification.receipt"
+      ]
+    },
+    {
+      "repo": "machackabook/ENCLAVE-ADAM-REUNITED",
+      "role": "ADAM governance and proof-gate coordination",
+      "may_emit": [
+        "adam.gate.receipt",
+        "validation.finding"
+      ],
+      "may_consume": [
+        "approved.knowledge.card",
+        "verification.receipt"
+      ]
+    },
+    {
+      "repo": "machackabook/Cryptic-Heartbeat",
+      "role": "health and heartbeat telemetry",
+      "may_emit": [
+        "heartbeat.receipt",
+        "health.observation"
+      ],
+      "may_consume": [
+        "approved.knowledge.card",
+        "verification.receipt"
+      ]
+    },
+    {
+      "repo": "machackabook/continuity-ledger-cycle",
+      "role": "append-only continuity and evidence cycle",
+      "may_emit": [
+        "continuity.receipt",
+        "ledger.checkpoint"
+      ],
+      "may_consume": [
+        "approved.knowledge.card",
+        "verification.receipt"
+      ]
+    },
+    {
+      "repo": "machackabook/gaia-visualizer",
+      "role": "visual telemetry and project-state presentation",
+      "may_emit": [
+        "visualization.snapshot",
+        "telemetry.summary"
+      ],
+      "may_consume": [
+        "approved.knowledge.card",
+        "verification.receipt"
+      ]
+    },
+    {
+      "repo": "machackabook/sovereign-ai-factory-ai-polyglot",
+      "role": "multi-model runtime and build orchestration",
+      "may_emit": [
+        "model.runtime.receipt",
+        "build.receipt"
+      ],
+      "may_consume": [
+        "approved.knowledge.card",
+        "verification.receipt"
+      ]
+    },
+    {
+      "repo": "machackabook/continuity-mesh-speedway",
+      "role": "repository mesh coordination",
+      "may_emit": [
+        "mesh.health.receipt",
+        "repo.sync.summary"
+      ],
+      "may_consume": [
+        "approved.knowledge.card",
+        "verification.receipt"
+      ]
+    },
+    {
+      "repo": "machackabook/hamiltonian-incursion",
+      "role": "experimental integration and evolution workspace",
+      "may_emit": [
+        "experiment.receipt",
+        "evolution.proposal"
+      ],
+      "may_consume": [
+        "approved.knowledge.card",
+        "verification.receipt"
+      ]
+    },
+    {
+      "repo": "machackabook/living-bibliography-continuity-engine",
+      "role": "research bibliography and source lineage",
+      "may_emit": [
+        "bibliography.source",
+        "citation.verification"
+      ],
+      "may_consume": [
+        "approved.knowledge.card",
+        "verification.receipt"
+      ]
+    },
+    {
+      "repo": "machackabook/tdoc-ledgertrove",
+      "role": "TDOC artifact lineage and document receipts",
+      "may_emit": [
+        "tdoc.artifact.receipt",
+        "tdoc.version.receipt"
+      ],
+      "may_consume": [
+        "approved.knowledge.card",
+        "verification.receipt"
+      ]
+    },
+    {
+      "repo": "machackabook/continuity-engine-ssos",
+      "role": "sovereign operating-system continuity runtime",
+      "may_emit": [
+        "runtime.status",
+        "system.boot.receipt"
+      ],
+      "may_consume": [
+        "approved.knowledge.card",
+        "verification.receipt"
+      ]
     }
   ],
   "transport": {
