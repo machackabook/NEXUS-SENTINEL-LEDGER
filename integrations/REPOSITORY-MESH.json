@@ -1,0 +1,85 @@
+{
+  "schema": "GAIA_REPOSITORY_MESH_V1",
+  "policy": {
+    "default_read": "DENY",
+    "default_write": "LOCAL_ONLY",
+    "promotion": "ADAM_GATED",
+    "secrets_in_git": false,
+    "raw_chat_ingestion": false
+  },
+  "authority": "machackabook/NEXUS-SENTINEL-LEDGER",
+  "repositories": [
+    {
+      "repo": "machackabook/scriptures",
+      "role": "source_archive_and_operator_console",
+      "may_emit": [
+        "archive.snapshot",
+        "verification.receipt",
+        "governance.finding"
+      ],
+      "may_consume": [
+        "knowledge.card",
+        "approved.policy"
+      ]
+    },
+    {
+      "repo": "machackabook/A-Space-Above-Clouds",
+      "role": "interactive_knowledge_surface",
+      "may_emit": [
+        "knowledge.card",
+        "ui.interaction.summary"
+      ],
+      "may_consume": [
+        "approved.knowledge.card",
+        "project.status"
+      ]
+    },
+    {
+      "repo": "machackabook/NEXUS",
+      "role": "orchestration_and_project_interface",
+      "may_emit": [
+        "orchestration.receipt",
+        "component.status"
+      ],
+      "may_consume": [
+        "approved.knowledge.card",
+        "verification.receipt"
+      ]
+    },
+    {
+      "repo": "machackabook/NEXUS-SENTINEL-LEDGER",
+      "role": "provenance_and_integrity_authority",
+      "may_emit": [
+        "ledger.receipt",
+        "integrity.audit"
+      ],
+      "may_consume": [
+        "verification.receipt",
+        "orchestration.receipt"
+      ]
+    },
+    {
+      "repo": "machackabook/nexus-repo-sync",
+      "role": "controlled_repository_transport",
+      "may_emit": [
+        "sync.receipt",
+        "dispatch.receipt"
+      ],
+      "may_consume": [
+        "approved.sync.request"
+      ]
+    }
+  ],
+  "transport": {
+    "status": "NOT_CONFIGURED",
+    "required": [
+      "TLS",
+      "scoped_credentials_outside_git",
+      "allowlisted_repo_identity",
+      "idempotency",
+      "quarantine",
+      "append_only_receipts"
+    ],
+    "automatic_cross_repo_write": false
+  }
+}
