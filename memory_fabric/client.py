@@ -81,8 +81,20 @@ class MemoryFabric:
         if not isinstance(payload, dict):
             raise TypeError("payload must be a JSON object")
         # Avoid common credential leakage; this is a guardrail, not a DLP system.
-        forbidden = {"password", "secret", "token", "authorization", "private_key", "cookie"}
-        if any(k.lower() in forbidden for k in payload):
+        forbidden = ("password", "secret", "token", "authorization", "private_key",
+                     "cookie", "api_key", "apikey", "credential")
+        def contains_credential_key(value):
+            if isinstance(value, dict):
+                for key, child in value.items():
+                    lowered = str(key).lower()
+                    if any(term in lowered for term in forbidden):
+                        return True
+                    if contains_credential_key(child):
+                        return True
+            elif isinstance(value, list):
+                return any(contains_credential_key(child) for child in value)
+            return False
+        if contains_credential_key(payload):
             raise ValueError("payload contains a prohibited credential-like field")
         with exclusive_lock(self.lock):
             state = self.verify()
