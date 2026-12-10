@@ -92,4 +92,4 @@ For package-manager and `dpkg` failures, the engine records command-tree evidenc
 
 ## NEXUS NCBRE Integration
 
-NEXUS NCBRE adds a Bitcoin-specific work-verification and provenance boundary. This is an additive, contract-first integration; it does not imply that a remote NCBRE service or worker is deployed. See the [NCBRE receipt mesh contract](ncbre/CONTRACT_V1.md).
+NEXUS NCBRE adds a Bitcoin-specific work-verification and provenance boundary. This is an additive, contract-first integration; it does not imply that a remote NCBRE service or worker is deployed. See the [NCBRE receipt mesh contract](integrations/ncbre/CONTRACT_V1.md).
