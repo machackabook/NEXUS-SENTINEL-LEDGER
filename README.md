@@ -90,3 +90,6 @@ An ALERT is an observation. It does not automatically grant permission to execut
 
 For package-manager and `dpkg` failures, the engine records command-tree evidence and parser/source locations when available. It does not silently patch upstream repositories. Source changes require an explicit repository target, provenance, deterministic verification, and a receipt.
 
+## NEXUS NCBRE Integration
+
+NEXUS NCBRE adds a Bitcoin-specific work-verification and provenance boundary. This is an additive, contract-first integration; it does not imply that a remote NCBRE service or worker is deployed. See the [NCBRE receipt mesh contract](ncbre/CONTRACT_V1.md).
