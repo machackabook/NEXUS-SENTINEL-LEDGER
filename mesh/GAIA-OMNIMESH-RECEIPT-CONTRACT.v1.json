@@ -1,0 +1,46 @@
+{
+  "schema": "gaia.omnimesh.receipt-contract.v1",
+  "status": "SCHEMA_ONLY_NOT_DEPLOYED",
+  "upstream": {
+    "repository": "machackabook/Cryptic",
+    "pull_request": 35,
+    "commit": "6709bc70f978f9864eaa44328fab00107a9d6024"
+  },
+  "required": [
+    "component",
+    "event",
+    "status",
+    "evidence_sha256",
+    "parent_sha256"
+  ],
+  "evidence": {
+    "digest": "sha256",
+    "canonicalization": "UTF-8 JSON, sorted keys, compact separators",
+    "chain": "parent receipt digest"
+  },
+  "event_classes": [
+    "COMPUTE_OBSERVED",
+    "PROPOSAL_CREATED",
+    "VALIDATION_PASSED",
+    "VALIDATION_REJECTED",
+    "PROMOTION_AUTHORIZED",
+    "PROMOTION_REJECTED",
+    "HEADER_POW_CHECKED",
+    "RELEASE_MANIFEST_BUILT",
+    "RELEASE_MANIFEST_VERIFIED",
+    "MESH_RECEIPT_SENT"
+  ],
+  "invariants": [
+    "append-only receipt history",
+    "no secrets or raw private telemetry in public receipts",
+    "receipt integrity is not signer identity",
+    "hash chain requires trusted external anchoring for tamper evidence",
+    "Cain and Abel evidence must be independently attributable"
+  ],
+  "not_claimed": [
+    "WORM storage",
+    "independent operator deployment",
+    "network acceptance",
+    "production verification"
+  ]
+}
