@@ -1,0 +1,38 @@
+name: Memory Fabric Verification
+
+on:
+  push:
+    branches:
+      - main
+      - "feat/gaia-memory-fabric-*"
+  pull_request:
+    paths:
+      - "memory_fabric/**"
+      - "tests/test_memory_fabric.py"
+      - ".github/workflows/memory-fabric-verify.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: memory-fabric-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile
+        run: python -m compileall -q memory_fabric
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Verify schema JSON
+        run: python -m json.tool memory_fabric/event.schema.json > /dev/null
