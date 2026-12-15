@@ -1,6 +1,9 @@
 name: Memory Fabric Verification
 
 on:
+  push:
+    branches:
+      - "feat/gaia-memory-fabric-*"
   pull_request:
     paths:
       - "memory_fabric/**"
@@ -11,9 +14,14 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: memory-fabric-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Checkout
         uses: actions/checkout@v4
