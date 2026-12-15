@@ -3,6 +3,7 @@ name: Memory Fabric Verification
 on:
   push:
     branches:
+      - main
       - "feat/gaia-memory-fabric-*"
   pull_request:
     paths:
