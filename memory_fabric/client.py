@@ -78,6 +78,33 @@ class MemoryFabric:
         with exclusive_lock(self.lock):
             return self._verify_unlocked()
 
+    def query(self, project=None, event_type=None, source=None, event_id=None, since=None, limit=100):
+        """Return verified matching events, newest first within the selected limit."""
+        if not isinstance(limit, int) or isinstance(limit, bool) or limit < 1:
+            raise ValueError("limit must be a positive integer")
+        for label, value in (("project", project), ("event_type", event_type),
+                             ("source", source), ("event_id", event_id), ("since", since)):
+            if value is not None and (not isinstance(value, str) or not value.strip()):
+                raise ValueError(f"{label} must be a non-empty string when supplied")
+        with exclusive_lock(self.lock):
+            self._verify_unlocked()
+            matches = []
+            with self.journal.open("rb") as stream:
+                for raw in stream:
+                    event = json.loads(raw)
+                    if project is not None and event["project"] != project:
+                        continue
+                    if event_type is not None and event["event_type"] != event_type:
+                        continue
+                    if source is not None and event["source"] != source:
+                        continue
+                    if event_id is not None and event["event_id"] != event_id:
+                        continue
+                    if since is not None and event["timestamp"] < since:
+                        continue
+                    matches.append(event)
+            return list(reversed(matches[-limit:]))
+
     def ingest(self, project, event_type, source, author, payload, event_id=None):
         for label, value in (("project", project), ("event_type", event_type),
                              ("source", source), ("author", author)):
@@ -136,10 +163,21 @@ def main():
         ingest.add_argument("--" + arg, required=True)
     ingest.add_argument("--event-id")
     commands.add_parser("verify")
+    query = commands.add_parser("query")
+    query.add_argument("--project")
+    query.add_argument("--event-type")
+    query.add_argument("--source")
+    query.add_argument("--event-id")
+    query.add_argument("--since", help="UTC ISO-8601 lower bound")
+    query.add_argument("--limit", type=int, default=100)
     args = parser.parse_args()
     fabric = MemoryFabric(args.root)
     if args.command == "verify":
         result = fabric.verify()
+    elif args.command == "query":
+        result = fabric.query(project=args.project, event_type=args.event_type,
+                              source=args.source, event_id=args.event_id,
+                              since=args.since, limit=args.limit)
     else:
         result = fabric.ingest(args.project, args.event_type, args.source,
                                args.author, json.loads(args.payload), args.event_id)
