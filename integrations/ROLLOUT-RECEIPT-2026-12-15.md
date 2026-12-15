@@ -1,6 +1,6 @@
 # GAIA Memory Fabric Rollout Receipt
 
-Date: 2026-12-15  
+Date: 2026-12-15 (updated after query API promotion)  
 Authority: `machackabook/NEXUS-SENTINEL-LEDGER`  
 Registry: `integrations/REPOSITORY-MESH.json`  
 Schema: `GAIA_MEMORY_EVENT_V1`  
@@ -11,12 +11,13 @@ Rollout state: **16 repositories registered; local journal merged; remote transp
 | Artifact | Result |
 |---|---|
 | Central PR | [#9](https://github.com/machackabook/NEXUS-SENTINEL-LEDGER/pull/9) merged |
-| Merge commit | `e5d5e73d2ea4a060cb5cc40b2ce7279bc3a09593` |
+| Merge commit | `47bc0b9deda099223cb366f09ab831f0e9bbdb84` (latest query-interface merge) |
 | Local journal | `memory_fabric/client.py` |
 | Event schema | `memory_fabric/event.schema.json` |
 | Registry | `integrations/REPOSITORY-MESH.json` |
-| CI workflow | `.github/workflows/memory-fabric-verify.yml` |
-| Local tests | 6 passed, including 24 concurrent appends |
+| CI workflow | `.github/workflows/memory-fabric-verify.yml` (active) |
+| Query API | `MemoryFabric.query()` and CLI `query` added in [PR #11](https://github.com/machackabook/NEXUS-SENTINEL-LEDGER/pull/11), merged as `47bc0b9deda099223cb366f09ab831f0e9bbdb84` |
+| Local tests | 8 passed, including 24 concurrent appends and verified query filters |
 | Hosted CI | `startup_failure`; no jobs created; not a passing CI result |
 
 ## Repository promotion receipts
