@@ -66,5 +66,19 @@ class MemoryFabricTests(unittest.TestCase):
         self.assertTrue(result["valid"])
         self.assertEqual(result["events_verified"], 24)
 
+    def test_query_filters_and_returns_newest_first(self):
+        self.ingest(event_type="component.status", payload={"status": "one"})
+        self.ingest(project="SCRIPTURES", event_type="archive.snapshot",
+                    payload={"status": "two"})
+        self.ingest(event_type="orchestration.receipt", payload={"status": "three"})
+        result = self.fabric.query(project="NEXUS", limit=1)
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0]["event_type"], "orchestration.receipt")
+        self.assertEqual(result[0]["payload"]["status"], "three")
+
+    def test_query_rejects_nonpositive_limit(self):
+        with self.assertRaises(ValueError):
+            self.fabric.query(limit=0)
+
 if __name__ == "__main__":
     unittest.main()

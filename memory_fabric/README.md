@@ -22,7 +22,7 @@ Provide a common, provenance-bearing memory event format for connected GAIA/NEXU
 
 ## Package
 
-- `client.py`: standard-library local journal writer and verifier.
+- `client.py`: standard-library local journal writer, verifier and filtered query interface.
 - `event.schema.json`: event envelope schema.
 - `../integrations/REPOSITORY-MESH.json`: repository roles and trust boundaries.
 
@@ -30,10 +30,11 @@ Provide a common, provenance-bearing memory event format for connected GAIA/NEXU
 
 ```bash
 python memory_fabric/client.py verify --root ./var/memory
+python memory_fabric/client.py query --root ./var/memory --project NEXUS --limit 25
 python memory_fabric/client.py ingest --root ./var/memory --project NEXUS --event-type build.receipt --source github-actions --author ci --payload '{"status":"passed","commit":"<sha>"}'
 ```
 
-The sample command is a local operation. No network request or cross-repository write is performed.
+The sample commands are local operations. Queries verify the journal before returning matching events, newest first. No network request or cross-repository write is performed.
 
 ## Federation contract
 
