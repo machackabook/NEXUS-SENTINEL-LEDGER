@@ -1,0 +1,217 @@
+{
+  "schema": "GAIA_REPOSITORY_MESH_V1",
+  "policy": {
+    "default_read": "DENY",
+    "default_write": "LOCAL_ONLY",
+    "promotion": "ADAM_GATED",
+    "secrets_in_git": false,
+    "raw_chat_ingestion": false
+  },
+  "authority": "machackabook/NEXUS-SENTINEL-LEDGER",
+  "repositories": [
+    {
+      "repo": "machackabook/scriptures",
+      "role": "source_archive_and_operator_console",
+      "may_emit": [
+        "archive.snapshot",
+        "verification.receipt",
+        "governance.finding"
+      ],
+      "may_consume": [
+        "knowledge.card",
+        "approved.policy"
+      ]
+    },
+    {
+      "repo": "machackabook/A-Space-Above-Clouds",
+      "role": "interactive_knowledge_surface",
+      "may_emit": [
+        "knowledge.card",
+        "ui.interaction.summary"
+      ],
+      "may_consume": [
+        "approved.knowledge.card",
+        "project.status"
+      ]
+    },
+    {
+      "repo": "machackabook/NEXUS",
+      "role": "orchestration_and_project_interface",
+      "may_emit": [
+        "orchestration.receipt",
+        "component.status"
+      ],
+      "may_consume": [
+        "approved.knowledge.card",
+        "verification.receipt"
+      ]
+    },
+    {
+      "repo": "machackabook/NEXUS-SENTINEL-LEDGER",
+      "role": "provenance_and_integrity_authority",
+      "may_emit": [
+        "ledger.receipt",
+        "integrity.audit"
+      ],
+      "may_consume": [
+        "verification.receipt",
+        "orchestration.receipt"
+      ]
+    },
+    {
+      "repo": "machackabook/nexus-repo-sync",
+      "role": "controlled_repository_transport",
+      "may_emit": [
+        "sync.receipt",
+        "dispatch.receipt"
+      ],
+      "may_consume": [
+        "approved.sync.request"
+      ]
+    },
+    {
+      "repo": "machackabook/The-Hive",
+      "role": "agent collaboration and task coordination",
+      "may_emit": [
+        "agent.task.receipt",
+        "agent.decision.summary"
+      ],
+      "may_consume": [
+        "approved.knowledge.card",
+        "verification.receipt"
+      ]
+    },
+    {
+      "repo": "machackabook/ENCLAVE-ADAM-REUNITED",
+      "role": "ADAM governance and proof-gate coordination",
+      "may_emit": [
+        "adam.gate.receipt",
+        "validation.finding"
+      ],
+      "may_consume": [
+        "approved.knowledge.card",
+        "verification.receipt"
+      ]
+    },
+    {
+      "repo": "machackabook/Cryptic-Heartbeat",
+      "role": "health and heartbeat telemetry",
+      "may_emit": [
+        "heartbeat.receipt",
+        "health.observation"
+      ],
+      "may_consume": [
+        "approved.knowledge.card",
+        "verification.receipt"
+      ]
+    },
+    {
+      "repo": "machackabook/continuity-ledger-cycle",
+      "role": "append-only continuity and evidence cycle",
+      "may_emit": [
+        "continuity.receipt",
+        "ledger.checkpoint"
+      ],
+      "may_consume": [
+        "approved.knowledge.card",
+        "verification.receipt"
+      ]
+    },
+    {
+      "repo": "machackabook/gaia-visualizer",
+      "role": "visual telemetry and project-state presentation",
+      "may_emit": [
+        "visualization.snapshot",
+        "telemetry.summary"
+      ],
+      "may_consume": [
+        "approved.knowledge.card",
+        "verification.receipt"
+      ]
+    },
+    {
+      "repo": "machackabook/sovereign-ai-factory-ai-polyglot",
+      "role": "multi-model runtime and build orchestration",
+      "may_emit": [
+        "model.runtime.receipt",
+        "build.receipt"
+      ],
+      "may_consume": [
+        "approved.knowledge.card",
+        "verification.receipt"
+      ]
+    },
+    {
+      "repo": "machackabook/continuity-mesh-speedway",
+      "role": "repository mesh coordination",
+      "may_emit": [
+        "mesh.health.receipt",
+        "repo.sync.summary"
+      ],
+      "may_consume": [
+        "approved.knowledge.card",
+        "verification.receipt"
+      ]
+    },
+    {
+      "repo": "machackabook/hamiltonian-incursion",
+      "role": "experimental integration and evolution workspace",
+      "may_emit": [
+        "experiment.receipt",
+        "evolution.proposal"
+      ],
+      "may_consume": [
+        "approved.knowledge.card",
+        "verification.receipt"
+      ]
+    },
+    {
+      "repo": "machackabook/living-bibliography-continuity-engine",
+      "role": "research bibliography and source lineage",
+      "may_emit": [
+        "bibliography.source",
+        "citation.verification"
+      ],
+      "may_consume": [
+        "approved.knowledge.card",
+        "verification.receipt"
+      ]
+    },
+    {
+      "repo": "machackabook/tdoc-ledgertrove",
+      "role": "TDOC artifact lineage and document receipts",
+      "may_emit": [
+        "tdoc.artifact.receipt",
+        "tdoc.version.receipt"
+      ],
+      "may_consume": [
+        "approved.knowledge.card",
+        "verification.receipt"
+      ]
+    },
+    {
+      "repo": "machackabook/continuity-engine-ssos",
+      "role": "sovereign operating-system continuity runtime",
+      "may_emit": [
+        "runtime.status",
+        "system.boot.receipt"
+      ],
+      "may_consume": [
+        "approved.knowledge.card",
+        "verification.receipt"
+      ]
+    }
+  ],
+  "transport": {
+    "status": "NOT_CONFIGURED",
+    "required": [
+      "TLS",
+      "scoped_credentials_outside_git",
+      "allowlisted_repo_identity",
+      "idempotency",
+      "quarantine",
+      "append_only_receipts"
+    ],
+    "automatic_cross_repo_write": false
+  }
+}
